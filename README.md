@@ -23,6 +23,8 @@ Report an animal in distress, follow the rescue on a live map, adopt a rescued f
 ![License](https://img.shields.io/badge/license-MIT-3F7D4E?style=flat-square)
 ![i18n](https://img.shields.io/badge/languages-English_·_বাংলা-3F7D4E?style=flat-square)
 
+### [🌐 Live demo →](https://shafinahmedbd967-art.github.io/PawSphere/)
+
 [Overview](#-overview) · [Screenshots](#-screenshots) · [Features](#-features) · [Design](#-design-system) · [Tech stack](#-tech-stack) · [Getting started](#-getting-started) · [Roadmap](#-roadmap)
 
 </div>
@@ -214,9 +216,12 @@ Then open **http://localhost:3000**.
 | Script | What it does |
 |---|---|
 | `npm run dev` | Start the dev server with hot reload |
-| `npm run build` | Create a production build |
-| `npm start` | Serve the production build |
+| `npm run build` | Build the static site into `out/` |
 | `npm run lint` | Run ESLint |
+
+### Deployment
+
+The site is exported as static files (`output: 'export'` in [`next.config.mjs`](next.config.mjs)) and published to **GitHub Pages** by the workflow in [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml). Every push to `main` rebuilds and redeploys it automatically.
 
 ### Demo accounts
 

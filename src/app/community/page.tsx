@@ -183,7 +183,7 @@ export default function CommunityPage() {
                   <button
                     onClick={async () => {
                       try {
-                        await navigator.clipboard.writeText(`${window.location.origin}/community#post-${post.id}`);
+                        await navigator.clipboard.writeText(`${window.location.href.split('#')[0]}#post-${post.id}`);
                         toast.success('Link copied!');
                       } catch {
                         toast.error('Could not copy the link');
