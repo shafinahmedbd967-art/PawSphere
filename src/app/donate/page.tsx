@@ -195,7 +195,7 @@ export default function DonatePage() {
                       </Pie>
                       <Tooltip
                         formatter={(v: number) => [`৳${v.toLocaleString()}`, '']}
-                        contentStyle={{ background: '#1A1D27', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, color: '#fff' }}
+                        contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, color: 'var(--text-primary)' }}
                       />
                     </RePieChart>
                   </ResponsiveContainer>
@@ -228,12 +228,12 @@ export default function DonatePage() {
                       <stop offset="95%" stopColor="#3F7D4E" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                  <XAxis dataKey="month" tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 12 }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={v => `৳${v/1000}K`} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                  <XAxis dataKey="month" tick={{ fill: 'var(--text-muted)', fontSize: 12 }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={v => `৳${v/1000}K`} />
                   <Tooltip
                     formatter={(v: number) => [`৳${v.toLocaleString()}`, 'Donations']}
-                    contentStyle={{ background: '#1A1D27', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, color: '#fff' }}
+                    contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, color: 'var(--text-primary)' }}
                   />
                   <Area type="monotone" dataKey="amount" stroke="#3F7D4E" strokeWidth={2} fill="url(#colorAmount)" />
                 </AreaChart>

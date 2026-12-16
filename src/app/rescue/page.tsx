@@ -143,7 +143,7 @@ export default function RescuePage() {
                     <div className="relative h-48 overflow-hidden">
                       <img src={c.image} alt={c.title} className="w-full h-full object-cover" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                      <div className="absolute top-3 left-3 flex gap-2">
+                      <div className="badge-solid absolute top-3 left-3 flex gap-2">
                         <Badge variant={c.severity as 'emergency' | 'moderate' | 'safe'}>
                           {c.severity === 'emergency' ? '🔴' : c.severity === 'moderate' ? '🟡' : '🟢'} {c.severity}
                         </Badge>

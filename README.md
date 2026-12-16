@@ -1,546 +1,288 @@
-# 🐾 PawSphere — Smart Animal Rescue & Adoption Platform
-
 <div align="center">
 
-### 🌍 A Community-Driven Animal Rescue, Adoption & Welfare Ecosystem
+<img src="docs/screenshots/banner.webp" alt="PawSphere — desktop and mobile preview" width="100%" />
 
-Connecting rescuers, volunteers, veterinarians, shelters, donors, and animal lovers through one intelligent platform.
+<br />
 
-🇧🇩 Built for the animals of Bangladesh
+# PawSphere
 
-![Next.js](https://img.shields.io/badge/Next.js-14-black)
-![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue)
-![Tailwind](https://img.shields.io/badge/TailwindCSS-Styled-38BDF8)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-Active-success)
+**A community platform for animal rescue, adoption and care in Bangladesh.**
+
+Report an animal in distress, follow the rescue on a live map, adopt a rescued friend, find a vet or join as a volunteer, in English or বাংলা.
+
+<br />
+
+![Next.js](https://img.shields.io/badge/Next.js_14-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_18-149ECA?style=for-the-badge&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0EA5E9?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=for-the-badge&logo=leaflet&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)
+
+![Status](https://img.shields.io/badge/status-frontend_prototype-E39B3B?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-3F7D4E?style=flat-square)
+![i18n](https://img.shields.io/badge/languages-English_·_বাংলা-3F7D4E?style=flat-square)
+
+[Overview](#-overview) · [Screenshots](#-screenshots) · [Features](#-features) · [Design](#-design-system) · [Tech stack](#-tech-stack) · [Getting started](#-getting-started) · [Roadmap](#-roadmap)
 
 </div>
 
 ---
 
-# 📖 Overview
+## 🐾 Overview
 
-Every day thousands of injured, abandoned, and homeless animals struggle to receive immediate help. Rescue efforts are often fragmented across social media groups, volunteers, NGOs, and individual rescuers.
+Every day, injured and abandoned animals in Bangladesh wait for help while rescue efforts are scattered across Facebook groups, phone calls and individual volunteers. **PawSphere brings that work into one place**: a single platform where anyone can raise an alert and the right people (volunteers, vets, ambulances and shelters) can act on it.
 
-**PawSphere** solves this problem by providing a centralized digital ecosystem where people can:
+| | |
+|---|---|
+| 🆘 **Report fast** | One-tap SOS and a short rescue form with photo, location and severity |
+| 🗺️ **See everything nearby** | Live map of rescue cases, vets, shelters, feeding zones and ambulances |
+| 🏠 **Find a home** | Adoption listings with health records, temperament and a match score |
+| 🤝 **Act together** | Volunteer tasks, a leaderboard, donations and a community feed |
+| 🌐 **Built for Bangladesh** | Full English and Bangla interface, local areas, BDT currency |
 
-* Report animals in distress
-* Request emergency rescue services
-* Locate nearby veterinarians
-* Adopt rescued animals
-* Volunteer for rescue missions
-* Donate food, medicine, or funds
-* Receive lost pet alerts
-* Track rescue activities transparently
-
-The platform combines modern web technologies with location intelligence, smart matching systems, and community engagement features to create a scalable animal welfare network.
+> **Note:** This repository is the **frontend prototype**. All data is mock data from `src/lib/mockData.ts`, and actions such as booking, SOS and accepting a case update the screen but are not sent to a server. See the [Roadmap](#-roadmap) for the planned backend.
 
 ---
 
-# 🎯 Mission
+## 📸 Screenshots
 
-To create a technology-driven ecosystem that improves animal welfare by making rescue, adoption, medical support, and community participation more accessible and efficient.
+### Home: light & dark
 
----
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/home-light.webp" alt="Home page in light mode" /></td>
+    <td width="50%"><img src="docs/screenshots/home-dark.webp" alt="Home page in dark mode" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Meadow</b> (light, default)</sub></td>
+    <td align="center"><sub><b>Forest night</b> (dark)</sub></td>
+  </tr>
+</table>
 
-# 🌟 Key Features
+### Live rescue map
 
-## 🗺️ Live Animal Rescue Map
+<img src="docs/screenshots/map.webp" alt="Live rescue map with markers for rescues, vets, shelters and ambulances, and a sidebar of active cases" />
 
-Interactive rescue map powered by:
+<sub>Filter by type, click a case to fly to it, open directions in Google Maps, locate yourself, or send an SOS. Map data © OpenStreetMap contributors.</sub>
 
-* OpenStreetMap
-* Leaflet
-* React Leaflet
+### Adoption & rescue
 
-Features:
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/adopt.webp" alt="Adoption page with pet cards" /></td>
+    <td width="50%"><img src="docs/screenshots/rescue.webp" alt="Rescue and emergency page with case cards" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Adoption listings with match score, health & temperament</sub></td>
+    <td align="center"><sub>Rescue cases with status steps and AI severity score</sub></td>
+  </tr>
+</table>
 
-* Live rescue reports
-* Shelter locations
-* Veterinary clinics
-* Volunteer locations
-* Emergency incident markers
-* Lost pet sightings
+### Features, pets & dashboard
 
----
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/home-features.webp" alt="Feature grid and three-step rescue flow" /></td>
+    <td width="50%"><img src="docs/screenshots/home-pets.webp" alt="Scrolling carousel of pets waiting for adoption" /></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/dashboard.webp" alt="Analytics dashboard with stats, rescue trend and animals by type" /></td>
+  </tr>
+</table>
 
-## 🆘 Emergency Rescue System
+### Bangla & mobile
 
-Quick emergency reporting system allowing users to:
-
-* Report injured animals
-* Upload incident details
-* Share rescue location
-* Request urgent assistance
-* Notify nearby volunteers
-
----
-
-## 🚑 Animal Ambulance Service
-
-Dedicated animal transportation module.
-
-Features:
-
-* Ambulance request
-* Driver assignment
-* Live tracking
-* Rescue status updates
-* Emergency contact support
-
----
-
-## 🏠 Smart Adoption Platform
-
-A modern adoption system designed to match pets with suitable adopters.
-
-### Matching Factors
-
-* Living environment
-* Family size
-* Previous pet experience
-* Available space
-* Animal temperament
-* Lifestyle compatibility
-
-This creates better long-term adoption outcomes.
+<table>
+  <tr>
+    <td width="56%" valign="top"><img src="docs/screenshots/home-bangla.webp" alt="Home page in Bangla" /><br /><sub>One click switches the whole interface to বাংলা</sub></td>
+    <td width="22%" valign="top"><img src="docs/screenshots/mobile-home.webp" alt="Mobile home screen" /></td>
+    <td width="22%" valign="top"><img src="docs/screenshots/mobile-map.webp" alt="Mobile map screen" /></td>
+  </tr>
+</table>
 
 ---
 
-## 🏥 Veterinary Network
+## ✨ Features
 
-Find and connect with trusted veterinarians.
+| Module | What you can do | Route |
+|---|---|---|
+| 🏡 **Home** | Animated hero, live counters, feature overview, adoptable pets carousel, community activity | `/` |
+| 🗺️ **Live Map** | Markers for rescues, vets, shelters, feeding zones and ambulances · filters · fly-to · "locate me" · directions · SOS | `/map` |
+| 🆘 **Rescue** | Report a case with photo & location · mock AI severity check · accept → start → complete flow · request or book an ambulance | `/rescue` |
+| 🏠 **Adopt** | Search and filter pets · health & behaviour tags · match score · smart-match form · apply or message the shelter | `/adopt` |
+| 🩺 **Vets** | Vet directory with ratings and fees · book appointments · one-tap call · 24/7 hotline | `/vet` |
+| 🙋 **Volunteer** | Volunteer profiles · open tasks with points · assign and accept tasks · leaderboard | `/volunteer` |
+| 💚 **Donate** | Give to medical, food, shelter or ambulance funds · see where money goes · monthly donation chart | `/donate` |
+| 💬 **Community** | Success stories, lost-pet alerts and updates · like, share and post | `/community` |
+| 📊 **Dashboard** | Rescue trend, animals by type, incident heat map, leaderboard | `/dashboard` |
+| 🔐 **Auth** | Sign in / sign up with roles, or one-click demo accounts | `/auth` |
 
-Features:
+**Across the app**
 
-* Vet directory
-* Clinic information
-* Appointment scheduling
-* Availability tracking
-* Consultation requests
-
----
-
-## 👥 Volunteer Management System
-
-Organizes volunteers efficiently.
-
-Features:
-
-* Volunteer registration
-* Rescue task assignment
-* Mission participation
-* Activity tracking
-* Volunteer achievements
+- 🌐 **Bilingual:** every label comes from `src/translations/en.json` and `bn.json`, and the `lang` attribute switches too
+- 🌗 **Light & dark themes:** saved per browser and applied before first paint, so there is no flash
+- 🎞️ **Motion:** page transitions, scroll reveals, count-up stats, a walking paw-print trail and an animated nav highlight. All of it is turned off for users who prefer reduced motion
+- 📱 **Responsive:** from 360 px phones to wide desktops
+- ♿ **Accessible basics:** visible focus rings, labelled icon buttons and alt text on photos
 
 ---
 
-## 🍖 Feeding & Donation System
+## 🎨 Design system
 
-Support animals through donations.
+<table>
+  <tr>
+    <td align="center"><img src="src/app/icon.svg" width="72" alt="PawSphere logo" /><br /><sub><b>Logo</b><br />A paw inside a sphere,<br />with an orbit line</sub></td>
+    <td>
 
-Users can donate:
+**Palette: nature & warm fur**
 
-* Food
-* Medicine
-* Rescue equipment
-* Financial contributions
+![Moss](https://img.shields.io/badge/Moss-%233F7D4E-3F7D4E?style=flat-square)
+![Leaf](https://img.shields.io/badge/Leaf-%237FBB90-7FBB90?style=flat-square)
+![Honey](https://img.shields.io/badge/Honey-%23E39B3B-E39B3B?style=flat-square)
+![Cream](https://img.shields.io/badge/Cream-%23FBF7EF-FBF7EF?style=flat-square)
+![Bark](https://img.shields.io/badge/Bark-%232F2A22-2F2A22?style=flat-square)
+![Alert](https://img.shields.io/badge/Alert-%23D9534F-D9534F?style=flat-square)
 
-Donation transparency includes:
+**Typography:** [Baloo Da 2](https://fonts.google.com/specimen/Baloo+Da+2) for headings (rounded and friendly, with Bangla support) · [Nunito](https://fonts.google.com/specimen/Nunito) for body text · [Hind Siliguri](https://fonts.google.com/specimen/Hind+Siliguri) for Bangla text. All three are self-hosted with `@fontsource`.
 
-* Usage reports
-* Distribution updates
-* Impact metrics
+**Style:** soft cards, rounded pill buttons, earthy tones and gentle motion, aiming for warm and trustworthy rather than flashy.
 
----
+</td>
+  </tr>
+</table>
 
-## 📢 Lost Pet Alert Network
-
-Community-powered lost pet reporting.
-
-Features:
-
-* Missing pet announcements
-* Nearby user notifications
-* Map-based sightings
-* Recovery updates
+Theme tokens live in [`tailwind.config.js`](tailwind.config.js) (`primary` = moss, `secondary` = honey, `cream`, `bark`) and as CSS variables in [`src/app/globals.css`](src/app/globals.css).
 
 ---
 
-## 💬 Community Feed
+## 🛠 Tech stack
 
-A social feed dedicated to animal welfare.
-
-Users can:
-
-* Share rescue stories
-* Post updates
-* Upload photos
-* Discuss adoption experiences
-* Spread awareness
-
----
-
-## 🧠 AI Severity Analysis (Prototype)
-
-Mock AI module capable of:
-
-* Evaluating rescue urgency
-* Categorizing incidents
-* Prioritizing emergency requests
-
-Future versions may integrate computer vision models for injury assessment.
+| Area | Tools |
+|---|---|
+| Framework | [Next.js 14](https://nextjs.org/) (App Router), React 18, TypeScript |
+| Styling | Tailwind CSS 3, CSS variables for theming, `@fontsource` fonts |
+| State | [Zustand](https://zustand-demo.pmnd.rs/) with `persist` (theme, language, user) |
+| Maps | [Leaflet](https://leafletjs.com/) + React Leaflet, [OpenStreetMap](https://www.openstreetmap.org/) tiles |
+| Motion | [Framer Motion](https://www.framer.com/motion/) |
+| Charts | [Recharts](https://recharts.org/) |
+| Notifications | React Hot Toast |
+| Icons | [Lucide](https://lucide.dev/) |
 
 ---
 
-## 📊 Analytics Dashboard
-
-Comprehensive administrative dashboard.
-
-Metrics include:
-
-* Rescue statistics
-* Adoption rates
-* Volunteer activity
-* Donation tracking
-* User engagement
-* Geographic rescue distribution
-
----
-
-## 🏆 Gamification System
-
-Encourages community participation through:
-
-* Experience Points (XP)
-* Achievement Badges
-* Leaderboards
-* Volunteer Levels
-* Contribution Rewards
-
----
-
-## 🔐 Authentication & Role Management
-
-Role-based access control.
-
-Supported roles:
-
-### 👑 Admin
-
-Full system management.
-
-### 🩺 Veterinarian
-
-Medical services and appointments.
-
-### 🙋 Volunteer
-
-Rescue participation and task management.
-
-### 👤 User
-
-Reporting, adoption, donations, and community engagement.
-
----
-
-## 🌐 Multi-Language Support
-
-Languages:
-
-* English 🇺🇸
-* Bangla 🇧🇩
-
-Implemented using JSON-based localization files.
-
----
-
-## 🌙 Dark Mode & Light Mode
-
-Modern UI experience featuring:
-
-* Dark Theme
-* Light Theme
-* Theme persistence
-
----
-
-## 📱 Fully Responsive
-
-Designed using a Mobile-First approach.
-
-Compatible with:
-
-* Smartphones
-* Tablets
-* Laptops
-* Desktop Computers
-
----
-
-# 🛠 Technology Stack
-
-## Frontend
-
-* Next.js 14
-* React
-* TypeScript
-* Tailwind CSS
-
-## State Management
-
-* Zustand
-
-## Mapping
-
-* Leaflet
-* React Leaflet
-* OpenStreetMap
-
-## Animation
-
-* Framer Motion
-
-## Charts & Analytics
-
-* Recharts
-
-## Notifications
-
-* React Hot Toast
-
-## Internationalization
-
-* Custom JSON Translation System
-
----
-
-# 📂 Project Structure
+## 📂 Project structure
 
 ```text
-src/
-├── app/
-│   ├── page.tsx
-│   ├── map/page.tsx
-│   ├── rescue/page.tsx
-│   ├── adopt/page.tsx
-│   ├── vet/page.tsx
-│   ├── volunteer/page.tsx
-│   ├── donate/page.tsx
-│   ├── community/page.tsx
-│   ├── dashboard/page.tsx
-│   └── auth/page.tsx
-│
-├── components/
-│   ├── layout/
-│   ├── map/
-│   └── ui/
-│
-├── store/
-│   └── appStore.ts
-│
-├── lib/
-│   └── mockData.ts
-│
-└── translations/
-    ├── en.json
-    └── bn.json
+pawsphere/
+├── docs/                    # Project report, slides, UML & use-case diagrams, screenshots
+├── src/
+│   ├── app/                 # Next.js routes (App Router)
+│   │   ├── page.tsx         #   Home
+│   │   ├── map/  rescue/  adopt/  vet/  volunteer/
+│   │   ├── donate/  community/  dashboard/  auth/
+│   │   ├── layout.tsx       #   Fonts, theme boot script, toaster
+│   │   ├── globals.css      #   Theme tokens & shared styles
+│   │   └── icon.svg         #   Favicon / logo
+│   ├── components/
+│   │   ├── brand/           # Logo & paw glyph
+│   │   ├── home/            # Motion helpers (CountUp, Reveal, PawTrail…)
+│   │   ├── layout/          # Navbar, PageLayout, ThemeProvider
+│   │   ├── map/             # Leaflet map component
+│   │   └── ui/              # Button, Card, Badge, Input…
+│   ├── lib/mockData.ts      # Demo data
+│   ├── store/appStore.ts    # Zustand store (theme, language, user, notifications)
+│   └── translations/        # en.json, bn.json
+└── tailwind.config.js
 ```
 
 ---
 
-# 🚀 Getting Started
+## 🚀 Getting started
 
-## Prerequisites
-
-Install:
-
-* Node.js 18+
-* npm or yarn
-
----
-
-## Installation
-
-### Clone Repository
+**Requirements:** Node.js 18.17 or newer, and npm.
 
 ```bash
-git clone https://github.com/yourusername/pawsphere.git
-```
-
-### Navigate to Project
-
-```bash
-cd pawsphere
-```
-
-### Install Dependencies
-
-```bash
+git clone https://github.com/shafinahmedbd967-art/PawSphere.git
+cd PawSphere
 npm install
-```
-
-### Run Development Server
-
-```bash
 npm run dev
 ```
 
-### Open Browser
+Then open **http://localhost:3000**.
 
-```bash
-http://localhost:3000
-```
+| Script | What it does |
+|---|---|
+| `npm run dev` | Start the dev server with hot reload |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
 
----
+### Demo accounts
 
-# 🔐 Demo Accounts
+There is no real authentication yet. On `/auth`, pick one of the one-click demo accounts to see the app as that role:
 
-| Role      | Email                                           | Password |
-| --------- | ----------------------------------------------- | -------- |
-| Admin     | [admin@pawsphere.bd](mailto:admin@pawsphere.bd) | demo123  |
-| Vet       | [vet@pawsphere.bd](mailto:vet@pawsphere.bd)     | demo123  |
-| Volunteer | [vol@pawsphere.bd](mailto:vol@pawsphere.bd)     | demo123  |
-| User      | [user@pawsphere.bd](mailto:user@pawsphere.bd)   | demo123  |
-
----
-
-# 🎨 Design System
-
-## Color Palette
-
-Primary:
-
-```css
-#FF8C42
-```
-
-Warm Orange
-
-Secondary:
-
-```css
-#2EC4B6
-```
-
-Teal
+| Role | Email | Password |
+|---|---|---|
+| 👑 Admin | `admin@pawsphere.bd` | `demo123` |
+| 🩺 Vet | `vet@pawsphere.bd` | `demo123` |
+| 🙋 Volunteer | `vol@pawsphere.bd` | `demo123` |
+| 👤 User | `user@pawsphere.bd` | `demo123` |
 
 ---
 
-## Typography
+## 🛣 Roadmap
 
-Display Font:
-
-* Sora
-
-Body Font:
-
-* DM Sans
-
-Bangla Font:
-
-* Hind Siliguri
-
----
-
-## UI Style
-
-Combination of:
-
-* Glassmorphism
-* Neumorphism
-* Modern Dashboard Design
-* Mobile-First UX
+- [x] Responsive UI for all ten modules
+- [x] English / Bangla and light / dark themes
+- [x] Live map with OpenStreetMap, filters and geolocation
+- [ ] Database & API: PostgreSQL + Prisma
+- [ ] Real authentication and role-based access: NextAuth.js
+- [ ] Photo uploads: Cloudinary
+- [ ] Real-time rescue updates: Socket.io
+- [ ] Push notifications for SOS and lost pets
+- [ ] Local payments: bKash, Nagad, SSLCommerz
+- [ ] Injury detection from photos with a computer-vision model
 
 ---
 
-# 🛣 Future Roadmap
+## 🤝 Contributing
 
-## Database
+Issues and pull requests are welcome. For larger changes, please open an issue first to discuss what you would like to change.
 
-* PostgreSQL
-* Prisma ORM
-
-## Authentication
-
-* NextAuth.js
-* Clerk
-
-## Cloud Storage
-
-* Cloudinary
-
-## Real-Time Features
-
-* Socket.io
-
-## Push Notifications
-
-* Firebase
-* OneSignal
-
-## Payments
-
-* bKash
-* Nagad
-* SSLCommerz
-
-## AI Integration
-
-* OpenAI Vision API
-* Animal Injury Detection
-* Rescue Priority Prediction
+1. Fork the repo and create a branch: `git checkout -b feature/my-change`
+2. Run `npm run build` to make sure everything compiles
+3. Open a pull request with a short description and a screenshot for UI changes
 
 ---
 
-# 🤝 Contributing
+## 📄 Project documents
 
-Contributions are welcome.
-
-You can help by:
-
-* Reporting bugs
-* Suggesting improvements
-* Creating pull requests
-* Improving documentation
-* Adding new features
+The academic deliverables are in [`docs/`](docs): the project report (PDF), presentation slides, the UML class diagram and the use-case diagram.
 
 ---
 
-# 📜 License
+## 🙏 Credits
 
-This project is licensed under the MIT License.
-
----
-
-# ❤️ Acknowledgements
-
-Special thanks to:
-
-* Animal rescuers
-* Volunteers
-* Veterinarians
-* NGOs
-* Animal welfare communities
-
-whose efforts inspired the creation of PawSphere.
+- Animal photos from [Unsplash](https://unsplash.com/license), free to use under the Unsplash License
+- Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
+- Icons by [Lucide](https://lucide.dev/)
+- Inspired by the rescuers, volunteers, vets and NGOs who care for animals across Bangladesh
 
 ---
 
-# 👨‍💻 Author
+## 👨‍💻 Author
 
-**Shafin Ahmed**
+**Shafin Ahmed**, CSE, Daffodil International University
 
-GitHub: https://github.com/shafinahmedbd967-art
+[![GitHub](https://img.shields.io/badge/GitHub-shafinahmedbd967--art-181717?style=flat-square&logo=github)](https://github.com/shafinahmedbd967-art)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Shafin_Ahmed-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shafin-ahmed-cse2305184/)
 
----
+## 📜 License
 
-# 🐾 Final Note
+Released under the [MIT License](LICENSE).
 
-> "Every animal deserves safety, care, and a second chance."
-
-PawSphere aims to become a digital bridge between animals in need and the people willing to help them.
-
-Together, we can build a kinder world for animals. ❤️🐾
-
-🇧🇩 Made with love for Bangladesh.
+<div align="center">
+<br />
+<sub>🐾 Every animal deserves safety, care and a second chance. Made with love for Bangladesh.</sub>
+</div>

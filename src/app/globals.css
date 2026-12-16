@@ -87,6 +87,10 @@ html[lang='bn'] body { font-family: var(--font-bangla); }
 .light [class*="from-black"] ~ :not(.glass) .text-white\/60,
 .light [class*="from-black"] ~ :not(.glass) .text-white\/50  { color: rgba(255,255,255,0.8) !important; }
 
+/* badges sitting on photos get a solid background so they stay readable */
+.badge-solid > span { background: rgba(255,253,248,0.94) !important; backdrop-filter: blur(6px); }
+.dark .badge-solid > span { background: rgba(17,25,21,0.85) !important; }
+
 /* ─── Tailwind bg overrides for light mode ──────────────── */
 .light .bg-white\/5         { background: var(--bg-subtle)  !important; }
 .light .bg-white\/10        { background: var(--bg-subtle2) !important; }
