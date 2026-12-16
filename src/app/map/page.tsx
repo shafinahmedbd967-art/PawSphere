@@ -1,16 +1,25 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import Link from 'next/link';
+import toast from 'react-hot-toast';
 import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
-import { MapPin, AlertTriangle, Heart, Stethoscope, Coffee, Ambulance, Filter } from 'lucide-react';
+import { MapPin, AlertTriangle, Heart, Stethoscope, Coffee, Ambulance, Filter, LocateFixed } from 'lucide-react';
 import PageLayout from '@/components/layout/PageLayout';
 import { useAppStore } from '@/store/appStore';
-import { Card, Badge, Button } from '@/components/ui';
+import { Badge } from '@/components/ui';
 import { mockMapMarkers, mockRescueCases } from '@/lib/mockData';
 import { clsx } from 'clsx';
 
-const MapComponent = dynamic(() => import('@/components/map/MapComponent'), { ssr: false });
+const MapComponent = dynamic(() => import('@/components/map/MapComponent'), {
+  ssr: false,
+  loading: () => (
+    <div className="h-full w-full flex items-center justify-center bg-white/5">
+      <span className="text-white/50 text-sm animate-pulse">Loading map…</span>
+    </div>
+  ),
+});
 
 const filters = [
   { key: 'all', label: 'All', icon: MapPin },
@@ -25,6 +34,49 @@ export default function MapPage() {
   const { t } = useAppStore();
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedMarker, setSelectedMarker] = useState<string | null>(null);
+  const [focus, setFocus] = useState<[number, number] | null>(null);
+  const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
+  const [locating, setLocating] = useState(false);
+
+  // Select a marker (from the map or the sidebar) and fly to it
+  const selectMarker = (id: string) => {
+    setSelectedMarker(id);
+    const m = mockMapMarkers.find((x) => x.id === id);
+    if (m) setFocus([m.lat, m.lng]);
+  };
+
+  const selectCase = (c: (typeof mockRescueCases)[number]) => {
+    const marker = mockMapMarkers.find(
+      (m) => m.type === 'rescue' && Math.abs(m.lat - c.location.lat) < 1e-4 && Math.abs(m.lng - c.location.lng) < 1e-4
+    );
+    setSelectedMarker(marker?.id ?? null);
+    setFocus([c.location.lat, c.location.lng]);
+  };
+
+  const locateMe = () => {
+    if (!navigator.geolocation) {
+      toast.error('Location is not supported on this device');
+      return;
+    }
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const p: [number, number] = [pos.coords.latitude, pos.coords.longitude];
+        setUserLocation(p);
+        setFocus(p);
+        setLocating(false);
+      },
+      () => {
+        toast.error('Could not get your location. Please allow location access.');
+        setLocating(false);
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  };
+
+  const handleSOS = () => {
+    toast.error('🚨 SOS sent! Nearby volunteers and vets notified.', { duration: 5000 });
+  };
 
   const filteredMarkers = activeFilter === 'all'
     ? mockMapMarkers
@@ -44,17 +96,17 @@ export default function MapPage() {
               return (
                 <button
                   key={f.key}
-                  onClick={() => setActiveFilter(f.key)}
+                  onClick={() => { setActiveFilter(f.key); setSelectedMarker(null); }}
                   className={clsx(
-                    'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium transition-all shrink-0',
+                    'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold transition-all shrink-0',
                     activeFilter === f.key
-                      ? 'bg-primary-400/20 text-primary-400 border border-primary-400/30'
+                      ? 'bg-primary-500/10 text-primary-600 dark:text-primary-300 border border-primary-400/40'
                       : 'glass text-white/60 hover:text-white border border-white/10'
                   )}
                 >
                   <Icon size={13} />
                   {f.label}
-                  <span className="bg-white/10 px-1.5 rounded text-xs">
+                  <span className="bg-white/10 px-1.5 rounded-full text-xs">
                     {f.key === 'all' ? mockMapMarkers.length : mockMapMarkers.filter(m => m.type === f.key).length}
                   </span>
                 </button>
@@ -81,18 +133,38 @@ export default function MapPage() {
         <div className="flex-1 flex overflow-hidden">
           {/* Map */}
           <div className="flex-1 relative">
-            <MapComponent markers={filteredMarkers} onMarkerSelect={setSelectedMarker} />
+            <MapComponent
+              markers={filteredMarkers}
+              selectedId={selectedMarker}
+              focus={focus}
+              userLocation={userLocation}
+              onMarkerSelect={selectMarker}
+            />
+
+            {/* Locate me */}
+            <button
+              onClick={locateMe}
+              disabled={locating}
+              title="Show my location"
+              className="absolute top-4 right-4 z-[1000] w-11 h-11 rounded-full bg-[var(--bg-card)] shadow-lift border border-white/10 flex items-center justify-center text-primary-600 dark:text-primary-300 hover:scale-105 transition-transform disabled:opacity-60"
+            >
+              <LocateFixed size={19} className={locating ? 'animate-spin' : ''} />
+            </button>
 
             {/* SOS Button */}
-            <div className="absolute bottom-6 right-6 z-[1000]">
+            <div className="absolute bottom-6 right-6 z-[1000] flex flex-col items-end gap-2">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="flex items-center gap-2 px-6 py-3 bg-red-500 text-white font-bold rounded-2xl shadow-lg shadow-red-500/40 sos-pulse"
+                onClick={handleSOS}
+                className="on-color flex items-center gap-2 px-6 py-3 bg-[#D9534F] text-white font-bold rounded-full shadow-lg sos-pulse"
               >
                 <AlertTriangle size={18} />
                 {t('rescue.sos')}
               </motion.button>
+              <Link href="/rescue" className="text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--bg-card)] shadow-soft text-white/70 hover:text-white">
+                Report with details →
+              </Link>
             </div>
           </div>
 
@@ -107,12 +179,12 @@ export default function MapPage() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 className={clsx(
-                  'p-3 rounded-xl border transition-all cursor-pointer',
-                  selectedMarker === c.id
-                    ? 'border-primary-400/50 bg-primary-400/10'
+                  'p-3 rounded-2xl border transition-all cursor-pointer',
+                  mockMapMarkers.find((m) => m.id === selectedMarker && Math.abs(m.lat - c.location.lat) < 1e-4)
+                    ? 'border-primary-400/60 bg-primary-500/10'
                     : 'border-white/10 bg-white/5 hover:border-white/20'
                 )}
-                onClick={() => setSelectedMarker(c.id)}
+                onClick={() => selectCase(c)}
               >
                 <div className="flex items-start gap-2 mb-2">
                   <div className={clsx(
@@ -130,7 +202,7 @@ export default function MapPage() {
                   </Badge>
                 </div>
                 {c.image && (
-                  <img src={c.image} alt={c.title} className="w-full h-24 object-cover rounded-lg" />
+                  <img src={c.image} alt={c.title} className="w-full h-24 object-cover rounded-xl" />
                 )}
                 <div className="mt-2 flex items-center justify-between">
                   <span className="text-white/40 text-xs">AI Score: {Math.round(c.aiSeverityScore * 100)}%</span>

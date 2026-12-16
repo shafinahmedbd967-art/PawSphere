@@ -1,41 +1,33 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useAppStore } from '@/store/appStore';
 
+/** Rehydrates the persisted store after mount and keeps the <html> theme class
+ *  and lang attribute in sync. The first paint is handled by the boot script in layout.tsx. */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const { theme } = useAppStore();
+  const theme = useAppStore((s) => s.theme);
+  const language = useAppStore((s) => s.language);
+  const [hydrated, setHydrated] = useState(false);
 
-  // Apply immediately on every theme change
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'light') {
-      root.classList.add('light');
-      root.classList.remove('dark');
-    } else {
-      root.classList.add('dark');
-      root.classList.remove('light');
-    }
-  }, [theme]);
-
-  // Also apply on first mount from persisted localStorage (before React hydrates)
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem('pawsphere-store');
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        const t = parsed?.state?.theme;
-        const root = document.documentElement;
-        if (t === 'light') {
-          root.classList.add('light');
-          root.classList.remove('dark');
-        } else {
-          root.classList.add('dark');
-          root.classList.remove('light');
-        }
-      }
-    } catch (_) {}
+    const unsub = useAppStore.persist.onFinishHydration(() => setHydrated(true));
+    useAppStore.persist.rehydrate();
+    if (useAppStore.persist.hasHydrated()) setHydrated(true);
+    return unsub;
   }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const root = document.documentElement;
+    root.classList.remove('light', 'dark');
+    root.classList.add(theme === 'dark' ? 'dark' : 'light');
+  }, [theme, hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    document.documentElement.lang = language;
+  }, [language, hydrated]);
 
   return <>{children}</>;
 }

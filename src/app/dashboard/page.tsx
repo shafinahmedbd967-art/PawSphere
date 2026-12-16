@@ -11,19 +11,25 @@ import { Card, StatCard, SectionHeader, Badge, ProgressBar, Avatar } from '@/com
 import { mockDashboardStats, mockRescueCases, mockLeaderboard, mockDonations } from '@/lib/mockData';
 import { TrendingUp, Users, HandHeart, Heart, AlertTriangle, Clock, Award } from 'lucide-react';
 
-const PIE_COLORS = ['#FF8C42', '#2EC4B6', '#A855F7', '#3B82F6'];
+const PIE_COLORS = ['#3F7D4E', '#E39B3B', '#9B6B9E', '#4A90A4'];
+
+// Deterministic pseudo-random so server and client render the same heatmap (no hydration mismatch)
+const seeded = (n: number) => {
+  const x = Math.sin(n * 9301 + 49297) * 233280;
+  return x - Math.floor(x);
+};
 
 const heatmapData = Array.from({ length: 7 }, (_, dayIdx) =>
   Array.from({ length: 24 }, (_, hour) => ({
     day: dayIdx,
     hour,
-    value: Math.floor(Math.random() * 10),
+    value: Math.floor(seeded(dayIdx * 24 + hour) * 10),
   }))
 ).flat();
 
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const heatmapGrid = days.map((day, d) =>
-  Array.from({ length: 24 }, (_, h) => ({ day, hour: h, value: Math.floor(Math.random() * 10) }))
+  Array.from({ length: 24 }, (_, h) => ({ day, hour: h, value: Math.floor(seeded(d * 24 + h + 500) * 10) }))
 );
 
 export default function DashboardPage() {
@@ -81,15 +87,15 @@ export default function DashboardPage() {
               <AreaChart data={mockDashboardStats.rescueTrend}>
                 <defs>
                   <linearGradient id="rescueGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#FF8C42" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#FF8C42" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#3F7D4E" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#3F7D4E" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
                 <XAxis dataKey="month" tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 12 }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 12 }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={{ background: '#1A1D27', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, color: '#fff' }} />
-                <Area type="monotone" dataKey="count" stroke="#FF8C42" strokeWidth={2} fill="url(#rescueGrad)" />
+                <Area type="monotone" dataKey="count" stroke="#3F7D4E" strokeWidth={2} fill="url(#rescueGrad)" />
               </AreaChart>
             </ResponsiveContainer>
           </Card>
@@ -156,7 +162,7 @@ export default function DashboardPage() {
               <div className="flex items-center gap-2 mt-3 justify-end">
                 <span className="text-white/30 text-xs">Less</span>
                 {[0.1, 0.3, 0.5, 0.7, 0.9].map(op => (
-                  <div key={op} className="w-4 h-4 rounded-sm" style={{ background: `rgba(255,140,66,${op})` }} />
+                  <div key={op} className="w-4 h-4 rounded-sm" style={{ background: `rgba(63,125,78,${op})` }} />
                 ))}
                 <span className="text-white/30 text-xs">More</span>
               </div>

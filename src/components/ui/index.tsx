@@ -33,7 +33,7 @@ export function Button({ children, variant = 'primary', size = 'md', className, 
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'glass';
   size?: 'sm' | 'md' | 'lg';
   className?: string;
-  onClick?: () => void;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
   type?: 'button' | 'submit';
   disabled?: boolean;
 }) {
@@ -45,14 +45,14 @@ export function Button({ children, variant = 'primary', size = 'md', className, 
       onClick={onClick}
       disabled={disabled}
       className={clsx(
-        'font-semibold rounded-xl transition-all duration-200 flex items-center justify-center gap-2',
+        'font-bold rounded-full transition-all duration-200 flex items-center justify-center gap-2',
         size === 'sm' && 'px-3 py-1.5 text-sm',
         size === 'md' && 'px-5 py-2.5 text-sm',
         size === 'lg' && 'px-7 py-3.5 text-base',
-        variant === 'primary' && 'bg-gradient-to-r from-primary-400 to-primary-500 text-white hover:shadow-lg hover:shadow-primary-400/30',
-        variant === 'secondary' && 'bg-gradient-to-r from-secondary-400 to-secondary-500 text-white hover:shadow-lg hover:shadow-secondary-400/30',
+        variant === 'primary' && 'on-color bg-primary-500 hover:bg-primary-600 text-white shadow-glow-primary',
+        variant === 'secondary' && 'on-color bg-secondary-400 hover:bg-secondary-500 text-white shadow-glow-secondary',
         variant === 'ghost' && 'bg-transparent hover:bg-white/10 border border-white/10 [color:var(--text-secondary)] hover:[color:var(--text-primary)]',
-        variant === 'danger' && 'bg-gradient-to-r from-red-500 to-red-600 text-white hover:shadow-lg hover:shadow-red-500/30',
+        variant === 'danger' && 'on-color bg-[#D9534F] hover:bg-[#C2413D] text-white shadow-[0_8px_24px_rgba(217,83,79,0.28)]',
         variant === 'glass' && 'glass text-white hover:bg-white/15',
         disabled && 'opacity-50 cursor-not-allowed',
         className
@@ -75,8 +75,8 @@ export function Card({ children, className, onClick, hover }: {
       whileHover={hover ? { y: -4 } : {}}
       onClick={onClick}
       className={clsx(
-        'glass rounded-2xl border border-white/10',
-        hover && 'cursor-pointer transition-all duration-300 hover:border-primary-400/30 hover:shadow-lg hover:shadow-primary-400/10',
+        'glass rounded-3xl border border-white/10',
+        hover && 'cursor-pointer transition-all duration-300 hover:border-primary-400/40 hover:shadow-lift',
         className
       )}
     >
@@ -100,7 +100,7 @@ export function StatCard({ icon, label, value, trend, color = 'primary' }: {
         color === 'primary' && 'bg-primary-400/20 text-primary-400',
         color === 'secondary' && 'bg-secondary-400/20 text-secondary-400',
         color === 'green' && 'bg-emerald-500/20 text-emerald-400',
-        color === 'purple' && 'bg-purple-500/20 text-purple-400',
+        color === 'purple' && 'bg-[#9B6B9E]/15 text-[#9B6B9E]',
       )}>
         {icon}
       </div>
@@ -182,7 +182,7 @@ export function Avatar({ name, image, size = 'md' }: {
   const sizes = { sm: 'w-8 h-8 text-xs', md: 'w-10 h-10 text-sm', lg: 'w-14 h-14 text-lg' };
   return (
     <div className={clsx(
-      'rounded-full bg-gradient-to-br from-primary-400 to-secondary-400 flex items-center justify-center text-white font-bold overflow-hidden',
+      'on-color rounded-full bg-gradient-to-br from-primary-400 to-secondary-400 flex items-center justify-center text-white font-bold overflow-hidden',
       sizes[size]
     )}>
       {image ? (
@@ -240,7 +240,7 @@ export function ProgressBar({ value, max, color = 'primary' }: {
         transition={{ duration: 1, ease: 'easeOut' }}
         className={clsx(
           'h-full rounded-full',
-          color === 'primary' && 'bg-gradient-to-r from-primary-400 to-primary-500',
+          color === 'primary' && 'bg-gradient-to-r from-primary-400 to-primary-300',
           color === 'secondary' && 'bg-gradient-to-r from-secondary-400 to-secondary-500',
           color === 'green' && 'bg-gradient-to-r from-emerald-400 to-emerald-500',
         )}

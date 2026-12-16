@@ -31,6 +31,8 @@ export default function VolunteerPage() {
   const [showRegister, setShowRegister] = useState(false);
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
   const [activeTab, setActiveTab] = useState<'volunteers' | 'tasks' | 'leaderboard'>('volunteers');
+  const [assigned, setAssigned] = useState<Set<string>>(new Set());
+  const [acceptedTasks, setAcceptedTasks] = useState<Set<string>>(new Set());
 
   const toggleSkill = (skill: string) => {
     setSelectedSkills(prev =>
@@ -157,11 +159,15 @@ export default function VolunteerPage() {
 
                   <Button
                     size="sm"
-                    variant={vol.available ? 'secondary' : 'ghost'}
+                    variant={vol.available && !assigned.has(vol.id) ? 'secondary' : 'ghost'}
                     className="w-full"
-                    disabled={!vol.available}
+                    disabled={!vol.available || assigned.has(vol.id)}
+                    onClick={() => {
+                      setAssigned((prev) => new Set(prev).add(vol.id));
+                      toast.success(`Task assigned to ${vol.name}`);
+                    }}
                   >
-                    {vol.available ? 'Assign Task' : 'Currently Busy'}
+                    {!vol.available ? 'Currently Busy' : assigned.has(vol.id) ? '✓ Task assigned' : 'Assign Task'}
                   </Button>
                 </Card>
               </motion.div>
@@ -207,7 +213,17 @@ export default function VolunteerPage() {
                         <Badge variant={task.type === 'Rescuer' ? 'emergency' : 'default'}>{task.type}</Badge>
                       </div>
                       <div className="text-amber-400 font-bold text-sm">+{task.points} pts</div>
-                      <Button size="sm" variant="primary">Accept</Button>
+                      <Button
+                        size="sm"
+                        variant={acceptedTasks.has(task.title) ? 'ghost' : 'primary'}
+                        disabled={acceptedTasks.has(task.title)}
+                        onClick={() => {
+                          setAcceptedTasks((prev) => new Set(prev).add(task.title));
+                          toast.success(`Task accepted · +${task.points} pts when done`);
+                        }}
+                      >
+                        {acceptedTasks.has(task.title) ? '✓ Accepted' : 'Accept'}
+                      </Button>
                     </div>
                   </div>
                 </Card>

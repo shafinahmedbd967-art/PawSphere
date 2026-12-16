@@ -20,6 +20,23 @@ export default function RescuePage() {
   const [submitting, setSubmitting] = useState(false);
   const [aiAnalyzing, setAiAnalyzing] = useState(false);
   const [aiResult, setAiResult] = useState<{ score: number; severity: string } | null>(null);
+  const [cases, setCases] = useState(mockRescueCases);
+  const [amb, setAmb] = useState({ pickup: '', animal: '', urgency: 'emergency', notes: '' });
+  const [bookedAmb, setBookedAmb] = useState<string | null>(null);
+
+  const updateStatus = (id: string, status: string, msg: string) => {
+    setCases((prev) => prev.map((c) => (c.id === id ? { ...c, status } : c)));
+    toast.success(msg);
+  };
+
+  const requestAmbulance = () => {
+    if (!amb.pickup.trim()) {
+      toast.error('Please enter a pickup location');
+      return;
+    }
+    toast.success(`🚑 Ambulance requested for ${amb.pickup}. The nearest driver will call you.`);
+    setAmb({ pickup: '', animal: '', urgency: 'emergency', notes: '' });
+  };
 
   const handleSubmit = async () => {
     if (!form.title || !form.location) {
@@ -114,7 +131,7 @@ export default function RescuePage() {
 
         {activeTab === 'cases' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {mockRescueCases.map((c, i) => (
+            {cases.map((c, i) => (
               <motion.div
                 key={c.id}
                 initial={{ opacity: 0, y: 20 }}
@@ -182,19 +199,30 @@ export default function RescuePage() {
 
                     <div className="flex items-center gap-2">
                       {c.status === 'pending' && (
-                        <Button size="sm" variant="primary" className="flex-1">
+                        <Button size="sm" variant="primary" className="flex-1" onClick={() => updateStatus(c.id, 'accepted', 'Case accepted. Thank you for helping! 🐾')}>
                           Accept Case
                         </Button>
                       )}
+                      {c.status === 'accepted' && (
+                        <Button size="sm" variant="primary" className="flex-1" onClick={() => updateStatus(c.id, 'inProgress', 'Rescue started. Stay safe!')}>
+                          Start Rescue
+                        </Button>
+                      )}
                       {c.status === 'inProgress' && (
-                        <Button size="sm" variant="secondary" className="flex-1">
+                        <Button size="sm" variant="secondary" className="flex-1" onClick={() => updateStatus(c.id, 'completed', '🎉 Rescue marked complete!')}>
                           Mark Complete
                         </Button>
                       )}
-                      <Button size="sm" variant="ghost">
+                      {c.status === 'completed' && (
+                        <span className="flex-1 text-center text-sm font-bold text-primary-500">✓ Rescued safely</span>
+                      )}
+                      <a
+                        href="tel:16789"
+                        className="flex items-center gap-2 px-3 py-1.5 text-sm font-bold rounded-full border border-white/10 [color:var(--text-secondary)] hover:bg-white/10"
+                      >
                         <Phone size={13} />
                         Contact
-                      </Button>
+                      </a>
                     </div>
                   </div>
                 </Card>
@@ -209,15 +237,15 @@ export default function RescuePage() {
             <Card className="p-6 col-span-1">
               <h3 className="font-display font-bold text-white mb-5">Request Ambulance</h3>
               <div className="space-y-4">
-                <Input label="Pickup Location" placeholder="Enter your location" />
-                <Input label="Animal Type" placeholder="e.g. Dog, Cat, Bird" />
-                <Select label="Urgency">
+                <Input label="Pickup Location" placeholder="Enter your location" value={amb.pickup} onChange={(e) => setAmb({ ...amb, pickup: e.target.value })} />
+                <Input label="Animal Type" placeholder="e.g. Dog, Cat, Bird" value={amb.animal} onChange={(e) => setAmb({ ...amb, animal: e.target.value })} />
+                <Select label="Urgency" value={amb.urgency} onChange={(e) => setAmb({ ...amb, urgency: e.target.value })}>
                   <option value="emergency">Emergency</option>
                   <option value="moderate">Moderate</option>
                   <option value="scheduled">Scheduled</option>
                 </Select>
-                <Textarea label="Additional Notes" placeholder="Describe the animal's condition..." rows={3} />
-                <Button variant="danger" className="w-full">
+                <Textarea label="Additional Notes" placeholder="Describe the animal's condition..." rows={3} value={amb.notes} onChange={(e) => setAmb({ ...amb, notes: e.target.value })} />
+                <Button variant="danger" className="w-full" onClick={requestAmbulance}>
                   <Ambulance size={16} />
                   Request Ambulance
                 </Button>
@@ -250,8 +278,14 @@ export default function RescuePage() {
                       </Badge>
                       <p className="text-white font-bold mt-1">ETA: {amb.eta}</p>
                       {amb.status === 'available' && (
-                        <Button size="sm" variant="primary" className="mt-2">
-                          Book Now
+                        <Button
+                          size="sm"
+                          variant={bookedAmb === amb.id ? 'ghost' : 'primary'}
+                          className="mt-2"
+                          disabled={bookedAmb === amb.id}
+                          onClick={() => { setBookedAmb(amb.id); toast.success(`${amb.driver} is on the way · ETA ${amb.eta}`); }}
+                        >
+                          {bookedAmb === amb.id ? '✓ Booked' : 'Book Now'}
                         </Button>
                       )}
                     </div>

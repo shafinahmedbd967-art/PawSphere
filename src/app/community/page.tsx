@@ -84,7 +84,19 @@ export default function CommunityPage() {
               <p className="text-white/50 text-xs">Get notified when a pet is lost near you</p>
             </div>
           </div>
-          <Button size="sm" variant="danger">
+          <Button
+            size="sm"
+            variant="danger"
+            onClick={async () => {
+              if (typeof Notification === 'undefined') {
+                toast.error('Notifications are not supported in this browser');
+                return;
+              }
+              const res = await Notification.requestPermission();
+              if (res === 'granted') toast.success('Lost pet alerts are on 🔔');
+              else toast.error('Notifications were blocked. You can allow them in browser settings.');
+            }}
+          >
             <Bell size={13} /> Enable
           </Button>
         </div>
@@ -117,6 +129,7 @@ export default function CommunityPage() {
           {filtered.map((post, i) => (
             <motion.div
               key={post.id}
+              id={`post-${post.id}`}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.08 }}
@@ -160,12 +173,22 @@ export default function CommunityPage() {
                     <Heart size={15} className={post.liked ? 'fill-red-400' : ''} />
                     {post.likes}
                   </button>
-                  <button className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-white/50 hover:text-white hover:bg-white/10 transition-all">
+                  <button
+                    onClick={() => toast('Comments are coming soon 💬')}
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-white/50 hover:text-white hover:bg-white/10 transition-all"
+                  >
                     <MessageSquare size={15} />
                     {post.comments}
                   </button>
                   <button
-                    onClick={() => toast.success('Link copied!')}
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(`${window.location.origin}/community#post-${post.id}`);
+                        toast.success('Link copied!');
+                      } catch {
+                        toast.error('Could not copy the link');
+                      }
+                    }}
                     className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-white/50 hover:text-white hover:bg-white/10 transition-all"
                   >
                     <Share2 size={15} />

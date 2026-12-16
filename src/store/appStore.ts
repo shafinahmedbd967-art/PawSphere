@@ -61,7 +61,7 @@ export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
       language: 'en',
-      theme: 'dark',
+      theme: 'light',
       user: null,
       notifications: [
         {
@@ -118,6 +118,8 @@ export const useAppStore = create<AppState>()(
     }),
     {
       name: 'pawsphere-store',
+      // Rehydrated manually after mount (see ThemeProvider) to avoid SSR hydration mismatches.
+      skipHydration: true,
       partialize: (state) => ({
         language: state.language,
         theme: state.theme,

@@ -41,9 +41,12 @@ export default function VetPage() {
               <p className="text-white/50 text-sm">Available around the clock for critical cases</p>
             </div>
           </div>
-          <Button variant="danger">
+          <a
+            href="tel:16789"
+            className="on-color flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D9534F] hover:bg-[#C2413D] text-white text-sm font-bold"
+          >
             <Phone size={16} /> Call: 16789
-          </Button>
+          </a>
         </div>
 
         {/* Search */}
@@ -117,9 +120,14 @@ export default function VetPage() {
                   >
                     <Calendar size={13} /> Book
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={e => e.stopPropagation()}>
+                  <a
+                    href={`tel:${vet.phone.replace(/[^+\d]/g, '')}`}
+                    onClick={e => e.stopPropagation()}
+                    title={`Call ${vet.phone}`}
+                    className="flex items-center justify-center px-3 py-1.5 rounded-full border border-white/10 [color:var(--text-secondary)] hover:bg-white/10"
+                  >
                     <Phone size={13} />
-                  </Button>
+                  </a>
                 </div>
               </Card>
             </motion.div>
@@ -154,7 +162,7 @@ export default function VetPage() {
                       {apt.status}
                     </Badge>
                     {apt.status === 'upcoming' && (
-                      <Button size="sm" variant="ghost">Reschedule</Button>
+                      <Button size="sm" variant="ghost" onClick={() => toast.success('Reschedule request sent. The clinic will confirm a new time.')}>Reschedule</Button>
                     )}
                   </div>
                 </div>

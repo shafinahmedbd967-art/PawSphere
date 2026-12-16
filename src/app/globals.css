@@ -1,47 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ─── CSS Variables (Dark default) ─────────────────────── */
+/* ─── Theme tokens ─────────────────────────────────────────
+   Light ("Meadow") is the default. Dark is "Forest night".
+   Fonts are self-hosted via @fontsource (see layout.tsx).   */
 :root {
-  --font-display: 'Sora', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
-  --font-bangla: 'Hind Siliguri', sans-serif;
-  --primary: #FF8C42;
-  --secondary: #2EC4B6;
+  --font-display: 'Baloo Da 2', 'Hind Siliguri', system-ui, sans-serif;
+  --font-body: 'Nunito', 'Hind Siliguri', system-ui, sans-serif;
+  --font-bangla: 'Hind Siliguri', 'Baloo Da 2', sans-serif;
+  --primary: #3F7D4E;
+  --secondary: #E39B3B;
 
-  --bg-page:        #0F1117;
-  --bg-card:        #1A1D27;
+  /* dark (forest night) values — used when <html class="dark"> */
+  --bg-page:        #111915;
+  --bg-card:        #18221C;
   --bg-input:       rgba(255,255,255,0.05);
   --bg-subtle:      rgba(255,255,255,0.05);
   --bg-subtle2:     rgba(255,255,255,0.08);
-  --border:         rgba(255,255,255,0.10);
-  --border-strong:  rgba(255,255,255,0.18);
-  --text-primary:   #F1F5F9;
-  --text-secondary: rgba(241,245,249,0.60);
-  --text-muted:     rgba(241,245,249,0.40);
-  --text-faint:     rgba(241,245,249,0.25);
-  --glass-bg:       rgba(255,255,255,0.07);
-  --glass-border:   rgba(255,255,255,0.10);
+  --border:         rgba(214,235,220,0.10);
+  --border-strong:  rgba(214,235,220,0.18);
+  --text-primary:   #F3EFE6;
+  --text-secondary: rgba(243,239,230,0.68);
+  --text-muted:     rgba(243,239,230,0.48);
+  --text-faint:     rgba(243,239,230,0.28);
+  --glass-bg:       rgba(24,34,28,0.82);
+  --glass-border:   rgba(214,235,220,0.10);
 }
 
-/* ─── Light Mode ────────────────────────────────────────── */
+/* ─── Light mode (Meadow) ──────────────────────────────── */
 .light {
-  --bg-page:        #F0F4F8;
+  --bg-page:        #FBF7EF;
   --bg-card:        #FFFFFF;
-  --bg-input:       rgba(0,0,0,0.04);
-  --bg-subtle:      rgba(0,0,0,0.04);
-  --bg-subtle2:     rgba(0,0,0,0.07);
-  --border:         rgba(0,0,0,0.09);
-  --border-strong:  rgba(0,0,0,0.16);
-  --text-primary:   #1A1D27;
-  --text-secondary: rgba(26,29,39,0.65);
-  --text-muted:     rgba(26,29,39,0.45);
-  --text-faint:     rgba(26,29,39,0.28);
-  --glass-bg:       rgba(255,255,255,0.85);
-  --glass-border:   rgba(0,0,0,0.09);
+  --bg-input:       #FFFDF8;
+  --bg-subtle:      rgba(63,125,78,0.06);
+  --bg-subtle2:     rgba(63,125,78,0.10);
+  --border:         rgba(47,42,34,0.09);
+  --border-strong:  rgba(47,42,34,0.16);
+  --text-primary:   #2F2A22;
+  --text-secondary: rgba(47,42,34,0.70);
+  --text-muted:     rgba(47,42,34,0.52);
+  --text-faint:     rgba(47,42,34,0.32);
+  --glass-bg:       rgba(255,255,255,0.92);
+  --glass-border:   rgba(47,42,34,0.08);
 }
 
 /* ─── Base ──────────────────────────────────────────────── */
@@ -56,6 +57,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
+h1, h2, h3, .font-display { letter-spacing: -0.01em; }
+html[lang='bn'] body { font-family: var(--font-bangla); }
+
+::selection { background: rgba(227,155,59,0.35); }
+
+:focus-visible {
+  outline: 3px solid rgba(63,125,78,0.55);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
 
 /* ─── Tailwind text-white overrides for light mode ───────── */
 .light .text-white          { color: var(--text-primary)   !important; }
@@ -65,11 +76,21 @@ body {
 .light .text-white\/40      { color: var(--text-muted)     !important; }
 .light .text-white\/30      { color: var(--text-faint)     !important; }
 .light .text-white\/20      { color: var(--text-faint)     !important; }
+/* text on coloured buttons/badges must stay white */
+.light .on-color, .light .on-color .text-white { color: #fff !important; }
+.light .text-white:is([class*="bg-gradient-to"], [class*="bg-red-5"], [class*="bg-primary-4"], [class*="bg-primary-5"],
+  [class*="bg-secondary-4"], [class*="bg-secondary-5"], [class*="bg-emerald-5"]) { color: #fff !important; }
+
+/* text sitting on top of a photo (after a dark overlay) stays light */
+.light [class*="from-black"] ~ :not(.glass) .text-white      { color: #fff !important; }
+.light [class*="from-black"] ~ :not(.glass) .text-white\/70,
+.light [class*="from-black"] ~ :not(.glass) .text-white\/60,
+.light [class*="from-black"] ~ :not(.glass) .text-white\/50  { color: rgba(255,255,255,0.8) !important; }
 
 /* ─── Tailwind bg overrides for light mode ──────────────── */
 .light .bg-white\/5         { background: var(--bg-subtle)  !important; }
 .light .bg-white\/10        { background: var(--bg-subtle2) !important; }
-.light .bg-white\/15        { background: rgba(0,0,0,0.10)  !important; }
+.light .bg-white\/15        { background: rgba(63,125,78,0.14) !important; }
 
 /* ─── Tailwind border overrides for light mode ──────────── */
 .light .border-white\/10    { border-color: var(--border)        !important; }
@@ -97,149 +118,158 @@ body {
   color: var(--text-primary);
 }
 
-/* ─── Glass morphism ─────────────────────────────────────── */
+/* ─── Cards ("glass" kept as class name for compatibility) ─ */
 .glass {
   background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
-  transition: background 0.3s ease, border-color 0.3s ease;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .light .glass {
-  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  box-shadow: 0 1px 2px rgba(47,42,34,0.04), 0 8px 24px rgba(47,42,34,0.05);
 }
 
 /* ─── Navbar ─────────────────────────────────────────────── */
 .light nav.fixed {
-  background: rgba(255,255,255,0.90) !important;
+  background: rgba(251,247,239,0.88) !important;
   border-bottom-color: var(--border) !important;
-  box-shadow: 0 1px 12px rgba(0,0,0,0.08);
 }
 
-/* ─── Animated gradient background ──────────────────────── */
+/* ─── Page background with soft nature shapes ────────────── */
 .gradient-bg {
   background: var(--bg-page);
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
   transition: background 0.3s ease;
-}
-.dark .gradient-bg {
-  background: linear-gradient(135deg, #0F1117 0%, #1A1D27 50%, #0F1117 100%);
-}
-.light .gradient-bg {
-  background: linear-gradient(135deg, #F0F4F8 0%, #E8EEF6 50%, #F0F4F8 100%);
 }
 .gradient-bg::before {
   content: '';
-  position: absolute;
-  top: -50%; left: -50%;
-  width: 200%; height: 200%;
+  position: fixed;
+  inset: 0;
   background:
-    radial-gradient(circle at 20% 20%, rgba(255,140,66,0.08)  0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(46,196,182,0.08)  0%, transparent 50%);
-  animation: gradientShift 8s ease-in-out infinite alternate;
+    radial-gradient(40rem 30rem at 0% 0%,   rgba(127,187,144,0.16), transparent 60%),
+    radial-gradient(36rem 28rem at 100% 100%, rgba(243,189,92,0.14), transparent 60%);
   pointer-events: none;
+  z-index: 0;
 }
-.light .gradient-bg::before {
+.dark .gradient-bg::before {
   background:
-    radial-gradient(circle at 20% 20%, rgba(255,140,66,0.14) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(46,196,182,0.12) 0%, transparent 50%);
+    radial-gradient(40rem 30rem at 0% 0%,   rgba(79,148,100,0.12), transparent 60%),
+    radial-gradient(36rem 28rem at 100% 100%, rgba(227,155,59,0.08), transparent 60%);
 }
-@keyframes gradientShift {
-  0%   { transform: translate(0,0) rotate(0deg); }
-  100% { transform: translate(5%,5%) rotate(5deg); }
+.gradient-bg > main { position: relative; z-index: 1; }
+
+/* Subtle paw-print texture for hero / CTA sections */
+.paw-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 48 48'%3E%3Cg fill='%233F7D4E' fill-opacity='0.06' transform='rotate(-18 24 24)'%3E%3Cpath d='M24 23c-4.4 0-8.6 4.4-8.6 8.1 0 2.6 2 3.9 4.3 3.9 1.6 0 2.8-.8 4.3-.8s2.7.8 4.3.8c2.3 0 4.3-1.3 4.3-3.9 0-3.7-4.2-8.1-8.6-8.1z'/%3E%3Cellipse cx='15.6' cy='21.5' rx='2.7' ry='3.5'/%3E%3Cellipse cx='20.6' cy='15.8' rx='2.8' ry='3.7'/%3E%3Cellipse cx='27.4' cy='15.8' rx='2.8' ry='3.7'/%3E%3Cellipse cx='32.4' cy='21.5' rx='2.7' ry='3.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* ─── Dark card bg helper ─────────────────────────────────── */
 .light .bg-dark-card { background: var(--bg-card) !important; }
 
-/* ─── Modals ─────────────────────────────────────────────── */
-.light .fixed.inset-0 { /* overlay stays dark for contrast */ }
-
 /* ─── Leaflet map ────────────────────────────────────────── */
 .leaflet-container {
   font-family: var(--font-body) !important;
-  border-radius: 16px;
+  border-radius: 20px;
 }
+/* Soften OSM tiles to fit the palette; invert them for dark mode */
+.leaflet-tile-pane .tiles-light { filter: saturate(0.85) sepia(0.08); }
+.leaflet-tile-pane .tiles-dark  { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.6); }
+.leaflet-container { background: var(--bg-page) !important; }
 
-/* Light tile override — swap to light CartoDB */
-.light .leaflet-tile-pane .leaflet-layer {
-  filter: none;
-}
-
-/* Dark map popup */
 .dark .leaflet-popup-content-wrapper {
-  background: #1A1D27  !important;
-  color: #F1F5F9       !important;
-  border: 1px solid rgba(255,255,255,0.1) !important;
-  border-radius: 12px  !important;
+  background: #18221C  !important;
+  color: #F3EFE6       !important;
+  border: 1px solid rgba(214,235,220,0.1) !important;
+  border-radius: 14px  !important;
   box-shadow: 0 8px 32px rgba(0,0,0,0.4) !important;
 }
-.dark .leaflet-popup-tip { background: #1A1D27 !important; }
-
-/* Light map popup */
+.dark .leaflet-popup-tip { background: #18221C !important; }
 .light .leaflet-popup-content-wrapper {
   background: #ffffff  !important;
-  color: #1A1D27       !important;
-  border: 1px solid rgba(0,0,0,0.12) !important;
-  border-radius: 12px  !important;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important;
+  color: #2F2A22       !important;
+  border: 1px solid rgba(47,42,34,0.1) !important;
+  border-radius: 14px  !important;
+  box-shadow: 0 8px 24px rgba(47,42,34,0.12) !important;
 }
 .light .leaflet-popup-tip { background: #ffffff !important; }
 
-/* ─── Severity / Status (explicit colors — always visible) ── */
-.severity-emergency { color: #EF4444; }
-.severity-moderate  { color: #F59E0B; }
-.severity-safe      { color: #10B981; }
+/* ─── Severity / Status ──────────────────────────────────── */
+.severity-emergency { color: #D9534F; }
+.severity-moderate  { color: #D48A1E; }
+.severity-safe      { color: #3F7D4E; }
 
-.bg-severity-emergency { background:rgba(239,68,68,0.15);  border:1px solid rgba(239,68,68,0.3); }
-.bg-severity-moderate  { background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.3); }
-.bg-severity-safe      { background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); }
+.bg-severity-emergency { background:rgba(217,83,79,0.12);  border:1px solid rgba(217,83,79,0.28); }
+.bg-severity-moderate  { background:rgba(227,155,59,0.14); border:1px solid rgba(227,155,59,0.3); }
+.bg-severity-safe      { background:rgba(63,125,78,0.12);  border:1px solid rgba(63,125,78,0.28); }
 
-.status-pending    { background:rgba(245,158,11,0.15); color:#F59E0B; border:1px solid rgba(245,158,11,0.3); }
-.status-accepted   { background:rgba(59,130,246,0.15); color:#3B82F6; border:1px solid rgba(59,130,246,0.3); }
-.status-inProgress { background:rgba(168,85,247,0.15); color:#A855F7; border:1px solid rgba(168,85,247,0.3); }
-.status-completed  { background:rgba(16,185,129,0.15); color:#10B981; border:1px solid rgba(16,185,129,0.3); }
+.status-pending    { background:rgba(227,155,59,0.15); color:#B9731C; border:1px solid rgba(227,155,59,0.3); }
+.status-accepted   { background:rgba(74,144,164,0.14); color:#3B7E91; border:1px solid rgba(74,144,164,0.3); }
+.status-inProgress { background:rgba(155,107,158,0.14); color:#8A5A8E; border:1px solid rgba(155,107,158,0.3); }
+.status-completed  { background:rgba(63,125,78,0.13);  color:#3F7D4E; border:1px solid rgba(63,125,78,0.3); }
 
 /* ─── Ghost button light fix ─────────────────────────────── */
 .light button[class*="ghost"],
 .light .border-white\/10[class*="text-white"] {
-  border-color: var(--border)        !important;
+  border-color: var(--border-strong)  !important;
   color:        var(--text-secondary) !important;
 }
 .light button[class*="ghost"]:hover {
-  background: rgba(0,0,0,0.06) !important;
+  background: rgba(63,125,78,0.08) !important;
   color: var(--text-primary)   !important;
 }
 
-/* ─── Neumorphism ────────────────────────────────────────── */
-.neu-dark  { background:#1A1D27; box-shadow:8px 8px 16px rgba(0,0,0,0.4),-8px -8px 16px rgba(255,255,255,0.03); }
-.neu-light { background:#f0f4f8; box-shadow:8px 8px 16px #d1d9e6,-8px -8px 16px #ffffff; }
-
-/* ─── Glow ───────────────────────────────────────────────── */
-.glow-primary   { box-shadow:0 0 20px rgba(255,140,66,0.3),0 0 60px rgba(255,140,66,0.1); }
-.glow-secondary { box-shadow:0 0 20px rgba(46,196,182,0.3),0 0 60px rgba(46,196,182,0.1); }
+/* ─── Glow (now soft shadows) ────────────────────────────── */
+.glow-primary   { box-shadow:0 6px 20px rgba(63,125,78,0.22); }
+.glow-secondary { box-shadow:0 6px 20px rgba(227,155,59,0.25); }
 
 /* ─── Gradient text ──────────────────────────────────────── */
 .gradient-text {
-  background: linear-gradient(135deg, #FF8C42, #2EC4B6);
+  background: linear-gradient(120deg, #3F7D4E 10%, #7FAF5A 50%, #E39B3B 90%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+.dark .gradient-text {
+  background: linear-gradient(120deg, #7FBB90 10%, #B5D37E 50%, #F3BD5C 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Hand-drawn underline for highlighted words */
+.scribble {
+  position: relative;
+  white-space: nowrap;
+}
+.scribble svg {
+  position: absolute;
+  left: 0; right: 0; bottom: -0.12em;
+  width: 100%; height: 0.32em;
+  overflow: visible;
+}
 
 /* ─── SOS pulse ──────────────────────────────────────────── */
 @keyframes sosPulse {
-  0%,100% { box-shadow:0 0 0 0 rgba(239,68,68,0.7); }
-  50%     { box-shadow:0 0 0 20px rgba(239,68,68,0); }
+  0%,100% { box-shadow:0 0 0 0 rgba(217,83,79,0.55); }
+  50%     { box-shadow:0 0 0 16px rgba(217,83,79,0); }
 }
-.sos-pulse { animation: sosPulse 2s infinite; }
+.sos-pulse { animation: sosPulse 2.2s infinite; }
+
+/* ─── Paw trail (hero) ───────────────────────────────────── */
+@keyframes pawStep {
+  0%   { opacity: 0; transform: scale(0.6) rotate(var(--r, 0deg)); }
+  12%  { opacity: 1; transform: scale(1)   rotate(var(--r, 0deg)); }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: scale(1) rotate(var(--r, 0deg)); }
+}
+.paw-step { opacity: 0; animation: pawStep 6s ease-out infinite; }
 
 /* ─── Scrollbar ──────────────────────────────────────────── */
-::-webkit-scrollbar       { width:6px; }
+::-webkit-scrollbar       { width:8px; }
 ::-webkit-scrollbar-track { background:transparent; }
-::-webkit-scrollbar-thumb { background:rgba(255,140,66,0.3); border-radius:3px; }
-::-webkit-scrollbar-thumb:hover { background:rgba(255,140,66,0.6); }
+::-webkit-scrollbar-thumb { background:rgba(63,125,78,0.25); border-radius:8px; }
+::-webkit-scrollbar-thumb:hover { background:rgba(63,125,78,0.45); }
 
 /* ─── Misc ───────────────────────────────────────────────── */
 .font-bangla  { font-family: var(--font-bangla); }
@@ -248,10 +278,24 @@ body {
 .line-clamp-2 { display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden; }
 .line-clamp-3 { display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden; }
 .custom-marker { background:none; border:none; }
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
 
 /* ─── Recharts tooltip ───────────────────────────────────── */
 .light .recharts-tooltip-wrapper [class*="recharts-default-tooltip"] {
   background: #fff !important;
   border: 1px solid var(--border) !important;
   color: var(--text-primary) !important;
+}
+
+/* ─── Respect reduced motion ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

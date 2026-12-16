@@ -140,7 +140,7 @@ export default function AdoptPage() {
                     <Button size="sm" variant="primary" className="flex-1" onClick={e => { e.stopPropagation(); handleApply(animal); }}>
                       <Heart size={13} /> {t('adopt.applyAdopt')}
                     </Button>
-                    <Button size="sm" variant="ghost" onClick={e => e.stopPropagation()}>
+                    <Button size="sm" variant="ghost" onClick={e => { e.stopPropagation(); toast.success(`Message sent to ${animal.shelter}`); }}>
                       <MessageSquare size={13} />
                     </Button>
                   </div>
@@ -235,7 +235,11 @@ export default function AdoptPage() {
                   <Button variant="primary" className="flex-1" onClick={() => handleApply(selectedAnimal)}>
                     <Heart size={16} /> Apply to Adopt
                   </Button>
-                  <Button variant="ghost" className="flex-1">
+                  <Button
+                    variant="ghost"
+                    className="flex-1"
+                    onClick={() => toast.success(`Message sent to ${selectedAnimal.shelter}. They will reply soon.`)}
+                  >
                     <MessageSquare size={16} /> Chat with Rescuer
                   </Button>
                 </div>

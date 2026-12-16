@@ -11,7 +11,7 @@ import { mockDonations } from '@/lib/mockData';
 import { clsx } from 'clsx';
 import toast from 'react-hot-toast';
 
-const PIE_COLORS = ['#FF8C42', '#2EC4B6', '#A855F7', '#3B82F6', '#10B981'];
+const PIE_COLORS = ['#3F7D4E', '#E39B3B', '#9B6B9E', '#4A90A4', '#7FAF5A'];
 
 const monthlyData = [
   { month: 'Jan', amount: 45000 },
@@ -224,8 +224,8 @@ export default function DonatePage() {
                 <AreaChart data={monthlyData}>
                   <defs>
                     <linearGradient id="colorAmount" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#FF8C42" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#FF8C42" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#3F7D4E" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="#3F7D4E" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
@@ -235,7 +235,7 @@ export default function DonatePage() {
                     formatter={(v: number) => [`৳${v.toLocaleString()}`, 'Donations']}
                     contentStyle={{ background: '#1A1D27', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, color: '#fff' }}
                   />
-                  <Area type="monotone" dataKey="amount" stroke="#FF8C42" strokeWidth={2} fill="url(#colorAmount)" />
+                  <Area type="monotone" dataKey="amount" stroke="#3F7D4E" strokeWidth={2} fill="url(#colorAmount)" />
                 </AreaChart>
               </ResponsiveContainer>
             </Card>
