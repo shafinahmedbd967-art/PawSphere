@@ -44,7 +44,7 @@
       "inProgress": "In Progress",
       "completed": "Completed"
     },
-    "severity": {
+    "severityLevels": {
       "emergency": "Emergency",
       "moderate": "Moderate",
       "safe": "Safe"

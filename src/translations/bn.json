@@ -44,7 +44,7 @@
       "inProgress": "চলছে",
       "completed": "সম্পন্ন"
     },
-    "severity": {
+    "severityLevels": {
       "emergency": "জরুরি",
       "moderate": "মাঝারি",
       "safe": "নিরাপদ"
